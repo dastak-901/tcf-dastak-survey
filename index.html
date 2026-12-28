@@ -122,6 +122,24 @@
     header h1{font-size:15px}
   }
 
+  /* ---------- before/after on phones: one small table per statement ---------- */
+  .minis{margin-top:4px}
+  .prow{padding:14px 0 6px;border-top:1px solid var(--line-2)}
+  .prow:first-child{border-top:none;padding-top:8px}
+  .prow .pstmt{font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
+  .prow .pstmt .ur{font-weight:400;font-size:13px;color:var(--muted);margin:2px 0 0}
+  table.mini{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.mini th{font-size:13px;font-weight:600;color:var(--ink-2);text-align:center;padding:6px 0;background:#f7f9fa}
+  table.mini th.rl,table.mini td.rl{width:36%}
+  table.mini td{border-top:1px solid var(--line-2);text-align:center;padding:0}
+  table.mini td.rl{text-align:left;font-size:13px;font-weight:600;color:var(--ink-2);padding:4px 10px;line-height:1.25}
+  table.mini td label{display:flex;justify-content:center;align-items:center;height:46px;cursor:pointer}
+  table.mini td input{width:22px;height:22px;margin:0;accent-color:var(--brand);cursor:pointer}
+  .prow.error .pstmt{color:var(--err)}
+  .prow.error table.mini{border-color:#e7b4b0}
+  .prow.error table.mini td{background:var(--err-soft)}
+  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
+
   /* ---------- bottom navigation ---------- */
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   nav .inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -594,6 +612,9 @@ function fillBody(q, body){
     });
     syncChoice(q, body);
   }
+  else if (q.type === "prepost" && isPhone()){
+    fillPhoneMini(q, body);
+  }
   else if (q.type === "likert" || q.type === "prepost"){
     if (q.key){ const k = document.createElement("div"); k.className = "scale-key"; k.innerHTML = bi(q.key); body.appendChild(k); }
     const wrap = document.createElement("div"); wrap.className = "gridwrap";
@@ -639,6 +660,48 @@ function fillBody(q, body){
 
 /* Phone layout: still a grid, but it fits the screen. Each statement gets a full-width line,
    with its answer buttons on the line below, lined up under the column headings. */
+const PHONE_MQ = window.matchMedia("(max-width: 640px)");
+const isPhone = () => PHONE_MQ.matches;
+
+/* Phones: each before/after statement gets its own small table (rows: Before / After Dastak, columns: 0-3) */
+function fillPhoneMini(q, body){
+  if (q.key){ const k = document.createElement("div"); k.className = "scale-key m"; k.innerHTML = bi(q.key); body.appendChild(k); }
+  const wrap = document.createElement("div"); wrap.className = "minis";
+  q.rows.forEach(([rid, text, ur]) => {
+    const blk = document.createElement("div"); blk.className = "row prow"; blk.dataset.rid = rid;
+    blk.innerHTML = `<div class="pstmt">${esc(text)}${urSpan(ur)}</div>`;
+    const t = document.createElement("table"); t.className = "mini";
+    t.innerHTML = `<thead><tr><th class="rl"></th>${[0,1,2,3].map(v => `<th>${v}</th>`).join("")}</tr></thead>`;
+    const tb = document.createElement("tbody");
+    [["_before","Before Dastak"],["_after","After Dastak"]].forEach(([suf, en]) => {
+      const key = rid + suf;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="rl">${en}</td>`;
+      [0,1,2,3].forEach(v => {
+        const td = document.createElement("td"); const lab = document.createElement("label");
+        const inp = document.createElement("input"); inp.type = "radio"; inp.name = key; inp.checked = A[key] === v;
+        inp.setAttribute("aria-label", `${text}: ${en} ${v}`);
+        inp.onchange = () => {
+          A[key] = v;
+          if (rowDone(q, rid)) blk.classList.remove("error");
+          if (!wrap.querySelector(".row.error")) clearErr(q.id);
+        };
+        lab.appendChild(inp); td.appendChild(lab); tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); blk.appendChild(t); wrap.appendChild(blk);
+  });
+  body.appendChild(wrap);
+}
+/* switch layout if the screen size changes (e.g. phone rotated) */
+PHONE_MQ.addEventListener("change", () => {
+  PAGES.forEach(p => p.questions.forEach(q => {
+    if (q.type !== "prepost") return;
+    const el = document.querySelector(`[data-qid="${q.id}"] .body`); if (el) fillBody(q, el);
+  }));
+  alignHeaders();
+});
 const rowDone = (q, rid) => q.type === "likert" ? A[rid] !== undefined : (A[rid + "_before"] !== undefined && A[rid + "_after"] !== undefined);
 
 /* exclusive options + "select up to N" + other textbox visibility */
