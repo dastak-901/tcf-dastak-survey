@@ -74,7 +74,8 @@
   .sugg-item:first-child{border-top:none}
   .sugg-item:hover,.sugg-item:active{background:var(--brand-soft)}
   .counter{font-size:12.5px;color:var(--muted);margin-top:8px}
-  .scale-key{font-size:13px;color:var(--muted);margin:2px 0 4px}
+  .scale-key{font-size:13px;color:var(--ink-2);font-weight:600;margin:2px 0 4px}
+  .q .hint.strong{font-weight:600;color:var(--ink-2)}
   .scale-key .ur{margin:2px 0 0;color:var(--muted)}
 
   /* ---------- grids ---------- */
@@ -138,7 +139,7 @@
   .prow.error .pstmt{color:var(--err)}
   .prow.error table.mini{border-color:#e7b4b0}
   .prow.error table.mini td{background:var(--err-soft)}
-  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px}
+  .scale-key.m{background:#f7f9fa;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
 
   /* ---------- bottom navigation ---------- */
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
@@ -272,24 +273,24 @@ const PAGES = [
       <hr class="divider">
       <div class="ur">یہ سروے اُن اساتذہ کے لیے ہے جنہوں نے دستک کا ایک یا ایک سے زیادہ کورسز مکمل کیے ہیں۔</div>
       <div class="ur">اس سروے میں حصہ لینے کا شکریہ۔ اس سروے کا مقصد دستک کورسز کے حوالے سے اساتذہ کے تجربات جاننا ہے۔ آپ کے جوابات سے ہمیں یہ سمجھنے میں مدد ملے گی کہ اساتذہ اپنے کورسز میں سیکھی ہوئی چیزوں کو کس طرح استعمال کرتے ہیں، کن چیزوں سے انہیں مدد ملتی ہے یا کن چیزوں کی وجہ سے انہیں مشکلات پیش آتی ہیں، اور وہ اپنے طلبہ میں کیا تبدیلیاں دیکھتے ہیں۔ اس جائزے سے دستک کی ٹیم کو اپنے کورسز اور اساتذہ کے لیے دی جانے والی سپورٹ کو بہتر بنانے میں مدد ملے گی۔</div>
-      <div class="ur">اس سروے میں حصہ لینا آپ کی مرضی ہے۔ آپ کے جوابات خفیہ رکھے جائیں گے اور صرف تحقیق، سیکھنے اور بہتری کے مقاصد کے لیے استعمال کیے جائیں گے۔ انفرادی جوابات اسکولوں، نگرانوں، مینٹورز یا کسی دوسرے متعلقہ فرد کے ساتھ شیئر نہیں کیے جائیں گے۔</div>
+      <div class="ur">اس سروے میں حصہ لینا آپ کی اپنی مرضی پر منحصر ہے۔ آپ کے جوابات کو خفیہ رکھا جائے گا اور انہیں صرف تحقیق، سیکھنے اور بہتری کے مقاصد کے لیے استعمال کیا جائے گا۔ انفرادی جوابات اسکولوں، نگرانوں، مینٹورز یا کسی دوسرے متعلقہ فرد کے ساتھ شیئر نہیں کیے جائیں گے۔</div>
     </div>`, questions:[] },
 
   /* ---------------- Demographic Information (English only) ---------------- */
   { id:"demo", title:["Demographic Information"], questions:[
-    { id:"name", type:"text", label:"Full name", ur:"پورا نام" },
-    { id:"role", type:"radio", label:"What describes you best?", ur:"آپ اس وقت کیا کام کرتے ہیں؟",
+    { id:"name", type:"text", label:"Full name", ur:"مکمل نام" },
+    { id:"role", type:"radio", label:"What describes you best?", ur:"آپ اس وقت کیا کام کرتی ہیں؟",
       options:[ROLE_TEACHER, ROLE_PRINCIPAL, ROLE_ACADEMY, ROLE_NOT_TEACHING, {v:ROLE_OTHER, label:"Other (Please specify)", other:true}] },
     { id:"fee", type:"radio", label:"How much is the monthly fee at your school?", ur:"آپ کے اسکول کی ماہانہ فیس کتنی ہے؟",
       options:["Less than Rs. 3000","Rs. 3000 to Rs. 5000","More than Rs. 5000"],
       showIf: a => a.role === ROLE_TEACHER || a.role === ROLE_OTHER },
-    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)", ur:"آپ کتنے سال سے پڑھا رہے ہیں؟ (کل ملا کر)",
+    { id:"years", type:"radio", label:"How many years have you been teaching? (overall)", ur:"آپ کتنے سال سے پڑھا رہی ہیں؟ (کل ملا کر)",
       options:["Less than 1 year","1-5 years","More than 5 years"],
       showIf: a => !screened(a) },
-    { id:"classes", type:"checkbox", label:"Which classes do you teach?", ur:"آپ کون سی کلاسز پڑھاتے ہیں؟", hint:"Select all options that apply",
+    { id:"classes", type:"checkbox", label:"Which classes do you teach?", ur:"آپ کون سی کلاسز پڑھاتی ہیں؟", hint:"Select all options that apply",
       options:["Kindergarten","Grades 1-5","Grades 6-8","Grades 9-10","Grades 11-12",{v:"Other", label:"Other (please specify)", other:true}],
       showIf: a => !screened(a) },
-    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?", ur:"آپ کی ہر کلاس میں عام طور پر کتنے بچے ہوتے ہیں؟",
+    { id:"class_size", type:"radio", label:"On average, how many students are there in each class you teach?", ur:"آپ کی ایک کلاس میں عام طور پر کتنے بچے ہوتے ہیں؟",
       options:["Under 20 students","20-35 students","More than 35"],
       showIf: a => !screened(a) },
     { id:"area", type:"area", label:"What city/area is your school/institute in?", ur:"آپ کا اسکول / ادارہ کس شہر یا علاقے میں ہے؟",
@@ -315,18 +316,18 @@ const PAGES = [
       ur:"اس کورس کے لیے آپ کی رجسٹریشن کس نے کروائی تھی؟",
       options:[["I registered myself","میں نے خود رجسٹریشن کروائی"],["My school registered me","میرے اسکول نے میری رجسٹریشن کروائی"]] },
     { id:"q3", type:"radio", label:"3. Did your school principal or coordinator also take the same Dastak course as you?",
-      ur:"کیا آپ کے اسکول کے پرنسپل یا کوآرڈینیٹر نے بھی آپ کے ساتھ دستک کا یہی کورس کیا تھا؟",
+      ur:"کیا آپ کے اسکول کے پرنسپل یا کوآرڈینیٹر نے بھی یہی دستک کا کورس کیا تھا؟",
       options:[["Yes, at the same time as me","ہاں، میرے ساتھ ہی"],["Yes, but at a different time","ہاں، لیکن کسی اور وقت"],["No","نہیں"],["Not sure","معلوم نہیں"]],
       showIf: notAcademy },
     { id:"q4", type:"radio", label:"4. How did you attend this course?", ur:"آپ نے یہ کورس کیسے کیا؟",
       options:[["Online","آن لائن"],["In person","ان پرسن (خود جا کر)"]] },
     { id:"q4_1", type:"radio", label:"4.1 Which device did you mainly use for the Dastak course?",
       ur:"دستک کورس کے لیے آپ نے زیادہ تر کون سی ڈیوائس استعمال کی؟",
-      options:[["My own phone","اپنا فون"],["A phone or laptop I share with family or others","فیملی یا کسی اور کے ساتھ شیئر کیا ہوا فون یا لیپ ٹاپ"],
-               ["My own laptop or computer","اپنا لیپ ٹاپ یا کمپیوٹر"],["School laptop or computer","اسکول کا لیپ ٹاپ یا کمپیوٹر"]],
+      options:[["My own phone","ذاتی فون"],["A phone or laptop I share with family or others","فیملی یا کسی اور کے ساتھ شیئر کیا ہوا فون یا لیپ ٹاپ"],
+               ["My own laptop or computer","ذاتی لیپ ٹاپ یا کمپیوٹر"],["School laptop or computer","اسکول کا لیپ ٹاپ یا کمپیوٹر"]],
       showIf: a => a.q4 === "Online" },
     { id:"q5", type:"radio", label:"5. How often do you have access to the internet when you need it?",
-      ur:"جب آپ کو انٹرنیٹ کی ضرورت ہو تو کتنی بار مل جاتا ہے؟",
+      ur:"آپ کو ضرورت پڑنے پر انٹرنیٹ کتنی بار دستیاب ہوتا ہے؟",
       options:[["Rarely","بہت کم"],["Sometimes","کبھی کبھی"],["Always","ہمیشہ"]] },
   ]},
 
@@ -384,7 +385,7 @@ const PAGES = [
   { id:"barriers", title:["Barriers/Enablers","مشکلات اور مدد"], context:CONTEXT, questions:[
     { id:"q11", type:"likert", showIf: a => applied(a) && notAcademy(a),
       label:"11. Thinking about the school where you taught when you took your Dastak course(s), to what extent do you agree or disagree with the following statements?",
-      ur:"دستک کورس کے وقت آپ جس اسکول میں پڑھا رہے تھے، اس کے بارے میں سوچیں۔ نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
+      ur:"دستک کورس کے وقت آپ جس اسکول میں پڑھا رہی تھیں، اس کے بارے میں سوچیں۔ نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
       options: AGREE5, rows:[
         ["q11_1","11.1 Other teachers at my school are supportive when I try new methods.","جب میں نئے طریقے آزماؤں تو میرے اسکول کے دوسرے ٹیچرز ساتھ دیتے ہیں۔"],
         ["q11_2","11.2 My school head/principal is supportive when I try new approaches.","جب میں نئے طریقے آزماؤں تو اسکول ہیڈ / پرنسپل ساتھ دیتے ہیں۔"],
@@ -431,8 +432,8 @@ const PAGES = [
     { id:"q14", type:"radio",
       label:"14. Are you part of the Dastak graduates' WhatsApp group “Seekho aur Sikhao - Dastak Learning Community”?",
       ur:"کیا آپ دستک گریجویٹس کے واٹس ایپ گروپ “سیکھو اور سکھاؤ - دستک لرننگ کمیونٹی” کا حصہ ہیں؟",
-      options:[["Yes, and I take part in it","ہاں، اور میں اس میں حصہ لیتی / لیتا ہوں"],["Yes, but I mostly just read messages","ہاں، لیکن زیادہ تر صرف میسجز پڑھتی / پڑھتا ہوں"],
-               ["Yes, but I rarely look at it","ہاں، لیکن بہت کم دیکھتی / دیکھتا ہوں"],["No","نہیں"]] },
+      options:[["Yes, and I take part in it","ہاں، اور میں اس میں حصہ لیتی ہوں"],["Yes, but I mostly just read messages","ہاں، لیکن زیادہ تر صرف میسجز پڑھتی ہوں"],
+               ["Yes, but I rarely look at it","ہاں، لیکن بہت کم دیکھتی ہوں"],["No","نہیں"]] },
     { id:"q15", type:"likert", showIf: a => applied(a) && !!a.q14 && a.q14 !== "No",
       label:"15. To what extent do you agree or disagree with the following statements about the Dastak WhatsApp group, “Seekho aur Sikhao - Dastak Learning Community”?",
       ur:"دستک کے واٹس ایپ گروپ “سیکھو اور سکھاؤ - دستک لرننگ کمیونٹی” کے بارے میں نیچے دی گئی باتوں سے آپ کس حد تک متفق ہیں؟",
@@ -450,7 +451,7 @@ const PAGES = [
       ur:"کورس ختم ہونے کے بعد، اسی کورس کے دوسرے ٹیچرز سے آپ کا کتنا رابطہ رہا؟ (ان پرسن، فون پر یا واٹس ایپ پر)", options:FREQ },
     { id:"q19", type:"radio", showIf: applied,
       label:"19. When you try a new idea or method in your classroom, how often do you share ideas, questions or experiences with other teachers from the Dastak course?",
-      ur:"جب آپ اپنی کلاس میں کوئی نیا آئیڈیا یا طریقہ آزماتے ہیں، تو کتنی بار دستک کورس کے دوسرے ٹیچرز کے ساتھ آئیڈیاز، سوالات یا تجربات شیئر کرتے ہیں؟", options:FREQ },
+      ur:"جب آپ اپنی کلاس میں کوئی نیا آئیڈیا یا طریقہ آزماتی ہیں، تو کتنی بار دستک کورس کے دوسرے ٹیچرز کے ساتھ آئیڈیاز، سوالات یا تجربات شیئر کرتی ہیں؟", options:FREQ },
     { id:"q20", type:"checkbox", showIf: applied,
       label:"20. If you were stuck using a new idea or method, who did you ask for support?",
       ur:"اگر کوئی نیا آئیڈیا یا طریقہ استعمال کرتے ہوئے آپ کو مشکل پیش آئی، تو آپ نے کس سے سپورٹ لی؟", hint:SELECT_ALL,
@@ -476,10 +477,10 @@ const PAGES = [
       ur:"دستک کے تجربے کے بارے میں سوچیں، ایک ٹیچر کے طور پر آپ میں سب سے اہم تبدیلی کیا آئی ہے؟",
       hint:"Please select one",
       options:[
-        ["I feel less alone with the challenges I face as a teacher","ٹیچر کے طور پر اپنی مشکلات میں اب میں خود کو کم اکیلا محسوس کرتی / کرتا ہوں"],
+        ["I feel less alone with the challenges I face as a teacher","ٹیچر کے طور پر اپنی مشکلات میں اب میں خود کو کم اکیلی محسوس کرتی ہوں"],
         ["I enjoy working and learning with other staff more","مجھے دوسرے اسٹاف کے ساتھ کام کرنے اور سیکھنے میں زیادہ مزہ آتا ہے"],
         ["I am more motivated to keep improving my teaching","میں اپنی ٹیچنگ کو بہتر بناتے رہنے کے لیے زیادہ موٹیویٹڈ ہوں"],
-        ["I feel more confident in speaking up among colleagues and school leaders","کولیگز اور اسکول لیڈرز کے سامنے بات کرنے میں زیادہ کانفیڈنٹ محسوس کرتی / کرتا ہوں"],
+        ["I feel more confident in speaking up among colleagues and school leaders","کولیگز اور اسکول لیڈرز کے سامنے بات کرنے میں زیادہ کانفیڈنٹ محسوس کرتی ہوں"],
         ["I feel prouder to be a teacher/teaching professional","مجھے ٹیچر / ٹیچنگ پروفیشنل ہونے پر زیادہ فخر ہے"],
         ["Using what I learnt has made me better at my work","سیکھی ہوئی ایکٹیویٹیز استعمال کرنے سے میرا کام بہتر ہو گیا ہے"],
         [NONE_OF_THESE,"ان میں سے کوئی نہیں"],
@@ -487,11 +488,11 @@ const PAGES = [
       ]},
     { id:"q23", type:"textarea", optional:true, showIf: a => a.q22 !== NONE_OF_THESE,
       label:"23. Would you like to share more about this change or any related experience? (Optional)",
-      ur:"کیا آپ اس تبدیلی یا اس سے جڑے کسی تجربے کے بارے میں مزید بتانا چاہیں گے؟ (ضروری نہیں)" },
+      ur:"کیا آپ اس تبدیلی یا اس سے جڑے کسی تجربے کے بارے میں مزید بتانا چاہیں گی؟ (لازمی نہیں)" },
     { id:"q24", type:"textarea", optional:true, label:"24. Do you have any recommendations on how to improve the Dastak program? (Optional)",
-      ur:"دستک پروگرام کو بہتر بنانے کے لیے کیا آپ کے پاس کوئی مشورہ ہے؟ (ضروری نہیں)" },
+      ur:"دستک پروگرام کو بہتر بنانے کے لیے کیا آپ کے پاس کوئی مشورہ ہے؟ (لازمی نہیں)" },
     { id:"q25", type:"radio", label:"25. Would you be willing to take part in an interview about your Dastak experience?",
-      ur:"کیا آپ دستک کے اپنے تجربے کے بارے میں ایک انٹرویو میں حصہ لینا چاہیں گے؟",
+      ur:"کیا آپ دستک کے اپنے تجربے کے بارے میں ایک انٹرویو میں حصہ لینا چاہیں گی؟",
       options:[["Yes","ہاں"],["No","نہیں"]] },
     { id:"q25_1", type:"phone", label:"25.1 Please share a phone number where we can contact you.",
       ur:"براہِ مہربانی اپنا فون نمبر لکھیں جس پر ہم آپ سے رابطہ کر سکیں۔",
@@ -531,7 +532,7 @@ function buildQuestion(q){
   box.dataset.qid = q.id;
   if (q.type === "info"){ box.innerHTML = q.html; return box; }
   let h = `<div class="label">${esc(q.label).replace("{course}", "<b data-recent></b>")}</div>${urSpan(q.ur)}`;
-  if (q.hint) h += `<div class="hint">${bi(q.hint)}</div>`;
+  if (q.hint) h += `<div class="hint${q.type === "prepost" ? " strong" : ""}">${bi(q.hint)}</div>`;
   box.innerHTML = h;
   const body = document.createElement("div");
   body.className = "body";
