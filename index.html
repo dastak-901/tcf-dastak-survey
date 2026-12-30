@@ -231,6 +231,7 @@ const COURSES = [
   "Classroom Management",
   "School Leadership Development (Core) Course",
   "Inclusive Teaching in Primary Classrooms",
+  "Professional Teacher Training Programme (PTT)",
 ];
 
 const AGREE4 = [
@@ -300,7 +301,7 @@ const PAGES = [
   /* ---------------- Dastak Enrolment ---------------- */
   { id:"enrol", title:["Dastak Enrolment","دستک کورس"], questions:[
     { id:"q1", type:"checkbox", label:"1. Which Dastak course(s) have you enrolled in/taken?",
-      ur:"آپ نے دستک کے کون سے کورسز کیے ہیں؟", hint:SELECT_ALL, options:COURSES },
+      ur:"آپ نے دستک کے کون سے کورسز کیے ہیں؟", hint:"Select all options that apply. Only select full courses, not workshops or webinars.", options:COURSES },
     { id:"q1_1", type:"radio", label:"1.1 Which of these courses did you finish most recently?",
       ur:"ان میں سے کون سا کورس آپ نے سب سے آخر میں مکمل کیا؟",
       dynamicOptions: a => courses(a),                       // only the courses ticked in Q1
